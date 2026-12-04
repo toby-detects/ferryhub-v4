@@ -58,9 +58,9 @@ Optional variable: `STAFF_EMAIL_DOMAIN` (default `staff.ferryhub.app`). Staff lo
 - Bookings registered before fares were set count as zero revenue until you apply fares; the dashboard shows a notice with a link.
 
 ## Staff area
-- Staff see and change only their own port: Passenger Records, Announcement, Manage Schedule, and **Validate Ticket**.
+- Staff see and change only their own port: Passenger Records, Announcement, Manage Schedule, **Register Passenger**, and **Validate Ticket**.
 - Validate Ticket (camera QR scan or type the registration number) shows every passenger with their **email and ID** (image, or a link for a PDF; links expire after 5 minutes). Confirming adds the booking's passengers to that departure's booked count. Own port only, only on the travel date, only once, and blocked when it would exceed capacity.
 - Registering does not take seats. Seats count only when a ticket is validated.
 - Default departure times (Manage Schedule > Default departure times) are what passengers can book. A time with upcoming registered passengers cannot be moved or switched off.
 - Announcements are shared by both ports. Active ones appear on the passenger site.
-- Reserved, not built: Register Passenger (shown as "Under Progress").
+- Register Passenger lets staff create an in-person registration for their own port. It uses the same passenger fields as the online form, but does not ask for an ID upload or the data-privacy checkbox. The e-ticket is available right after registering.

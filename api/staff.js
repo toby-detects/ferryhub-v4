@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { db, send, PORTS, UUID, isDate } from './_lib.js';
+import { db, send, PORTS, UUID, isDate, validateRegistration } from './_lib.js';
 
 // One function for the whole staff portal (Vercel's free plan allows only 12 functions).
 // Call it as /api/staff?a=<action>. Every action except login/refresh needs "Authorization: Bearer <access token>".
@@ -79,6 +79,18 @@ const handlers = {
   async 'passengers.update'(req, a) {
     const b = req.body || {}; if (!UUID.test(String(b.id))) throw bad('Invalid passenger.');
     await rpc('staff_update_passenger', { p_role: a.role, p_port: a.port, p_id: b.id, p: b }); return { ok: true };
+  },
+  // Staff-assisted registration at the counter. The port is always the staff member's own port.
+  async 'passengers.register'(req, a) {
+    if (a.role !== 'staff' || !a.port) throw new HttpError(403, 'Only Staff accounts can register passengers.');
+    const v = validateRegistration({ ...(req.body || {}), port_departure: a.port, consent: true });
+    if (v.error) throw bad(v.error.message);
+    const { data, error } = await db().rpc('create_registration', { p: v.value });
+    if (error) {
+      if (String(error.message).includes('SLOT_UNAVAILABLE')) throw new HttpError(409, 'That departure time is no longer available. Please choose another.');
+      throw error;
+    }
+    return { regNo: data.reg_no, token: data.token, registeredAt: data.registered_at, existing: data.existing };
   },
   async 'passengers.idurl'(req, a) {
     if (!UUID.test(String(req.query.id))) throw bad('Invalid passenger.');

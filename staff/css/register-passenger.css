@@ -1,0 +1,32 @@
+.block{padding:1.2rem 1.4rem}
+.block h2{font-size:1.15rem;margin:0 0 1rem}
+.block-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.block-head h2{margin:0}
+.trip-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.ro{display:flex;align-items:center;min-height:40px;padding:.55rem .75rem;border:1.5px solid var(--line);border-radius:10px;background:var(--gray-bg);color:var(--navy);font-weight:600}
+.pax-section{margin-top:1rem}
+.count{font:600 .9rem "IBM Plex Sans",system-ui,sans-serif;color:var(--muted)}
+.pcard{position:relative;min-width:0;margin:0 0 1rem;padding:1rem 1rem .4rem;border:1px solid var(--line);border-radius:14px;background:#fbfcfe}
+.pcard legend{padding:0 .35rem;font:700 .95rem Manrope,system-ui,sans-serif;color:var(--navy)}
+.pcard .remove{position:absolute;right:.55rem;top:-.75rem;background:#fff;border:1px solid var(--line);font-size:.85rem}
+.pfields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.pfields .span2{grid-column:span 2}
+.pfields .span3{grid-column:span 3}
+.pfields .span4,.addr .wide{grid-column:1/-1}
+.addrhead{margin:.9rem 0 -.2rem}
+.addr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.actions{display:flex;justify-content:flex-end;gap:.7rem;margin-top:1rem;flex-wrap:wrap}
+.notice.good{background:var(--green-bg);color:var(--green)}
+.done-sum{display:grid;gap:.5rem;margin:1rem 0 0}
+.done-sum div{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.done-sum dt{color:var(--muted)}
+.done-sum dd{margin:0;color:var(--navy);font-weight:700;text-align:right}
+@media(max-width:900px){
+  .trip-grid,.pfields,.addr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pfields .span3{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .trip-grid,.pfields,.addr{grid-template-columns:1fr}
+  .pfields .span2,.pfields .span3{grid-column:auto}
+  .block{padding:1rem}
+}

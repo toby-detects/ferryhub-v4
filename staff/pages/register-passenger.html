@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Register Passenger | FerryHub Staff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="stylesheet" href="../css/register-passenger.css"></head>
+<body data-page="register" data-root="../">
+<main id="page">
+  <div class="page-head"><h1>Register Passenger</h1><p id="scope">Register a passenger in person at the counter.</p></div>
+  <form id="rform" novalidate>
+    <section class="card block">
+      <h2>Departure details</h2>
+      <div class="trip-grid">
+        <div class="field"><label>Port of departure</label><div class="ro" id="fromPort"></div></div>
+        <div class="field" data-f="date"><label for="date">Departure date <i>*</i></label><input id="date" name="date" type="date"><p class="err" hidden></p></div>
+        <div class="field" data-f="time"><label for="time">Departure time <i>*</i></label><select id="time" name="time"><option value="">Select a date first</option></select><p class="err" hidden></p></div>
+        <div class="field"><label>Port of arrival</label><div class="ro" id="toPort"></div></div>
+      </div>
+      <p class="hint" id="slotNote"></p>
+    </section>
+
+    <section class="card block pax-section">
+      <div class="block-head"><h2>Passengers <span class="count" id="paxCount"></span></h2><button type="button" class="btn btn-line" id="addPax">+ Add passenger</button></div>
+      <div id="cards"></div>
+      <p class="hint">Identity documents are not uploaded through this counter form, and the data-privacy checkbox is not shown for staff-assisted registrations.</p>
+    </section>
+
+    <p class="notice" id="result" role="alert" hidden></p>
+    <div class="actions"><button type="button" class="btn btn-line" id="clear">Clear form</button><button type="submit" class="btn btn-primary" id="submit">Register passengers</button></div>
+  </form>
+</main>
+
+<dialog class="dlg sm" id="done" aria-labelledby="doneTitle">
+  <h2 id="doneTitle">Registration complete</h2>
+  <p>The passenger has been registered and can now travel on the selected departure.</p>
+  <dl class="done-sum">
+    <div><dt>Registration No.</dt><dd id="doneReg"></dd></div>
+    <div><dt>Departure</dt><dd id="doneTrip"></dd></div>
+    <div><dt>Passengers</dt><dd id="donePax"></dd></div>
+  </dl>
+  <div class="dlg-actions">
+    <a class="btn btn-line" id="doneTicket" target="_blank" rel="noopener">Open e-ticket</a>
+    <button type="button" class="btn btn-primary" id="doneNext">Register another</button>
+  </div>
+</dialog>
+
+<script src="../js/common.js"></script><script src="../js/validation.js"></script><script src="../js/api.js"></script><script src="../js/auth.js"></script><script src="../js/navigation.js"></script><script src="../js/vendor/jsQR.js"></script><script src="../js/scanner.js"></script><script src="../js/address.js"></script><script src="../js/register-passenger.js"></script>
+</body></html>
