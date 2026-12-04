@@ -33,9 +33,21 @@
 .tk-cut{border-top:3px dashed var(--ink);margin:1.8rem -.4rem 1.4rem}
 .tk-sum{font:500 1.15rem Manrope,system-ui,sans-serif;text-align:center;color:var(--ink)}
 .tk-count{text-align:center;color:var(--muted);margin:.4rem 0 1rem}
+.tk-receipt{margin-top:1rem}
+.tk-receipt-head{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:2px solid var(--ink);font:700 .78rem Manrope,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .tk-list{margin:0;padding:0;list-style:none;counter-reset:p}
-.tk-list li{counter-increment:p;display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-top:1px solid var(--line)}
-.tk-list li::before{content:counter(p) ".";width:1.8rem;flex:none;color:var(--muted)}
-.tk-list li span{flex:1;font-weight:600;overflow-wrap:anywhere}.tk-list li i{font-style:normal;color:var(--muted);font-size:.9rem;white-space:nowrap}
+.tk-list li{counter-increment:p;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:.65rem 0;border-top:1px solid var(--line)}
+.tk-list li:first-child{border-top:0}
+.tk-list li::before{content:counter(p) ".";width:1.8rem;flex:none;color:var(--muted);padding-top:.1rem}
+.tk-list li span{flex:1;font-weight:600;overflow-wrap:anywhere}
+.tk-list li span small{display:block;margin-top:.15rem;font-weight:500;font-size:.82rem;color:var(--muted)}
+.tk-list li i{font:600 .98rem Manrope,system-ui,sans-serif;font-style:normal;color:var(--ink);white-space:nowrap}
+.tk-totals{margin:.2rem 0 0;padding:.5rem 0 0;border-top:2px solid var(--ink)}
+.tk-totals div{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0}
+.tk-totals dt{color:var(--muted)}
+.tk-totals dd{margin:0;font:600 .98rem Manrope,system-ui,sans-serif;white-space:nowrap}
+.tk-totals .grand{margin-top:.35rem;padding-top:.6rem;border-top:1px dashed var(--line)}
+.tk-totals .grand dt,.tk-totals .grand dd{font:800 1.08rem Manrope,system-ui,sans-serif;color:var(--navy)}
+.tk-env-note{margin:.75rem 0 0;color:var(--muted);font-size:.82rem;text-align:center}
 @media(max-width:760px){.ct{grid-template-columns:1fr}.ct-table th,.ct-table td{padding:.8rem .5rem}}
 .badge{display:inline-block;padding:.2rem .8rem;border-radius:999px;font-weight:600}

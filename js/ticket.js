@@ -19,6 +19,9 @@
     return `${d} ${FH.timeLabel(T.departTime)}`;
   };
   const regAt = () => new Date(T.registeredAt).toLocaleString(loc(), { timeZone: 'Asia/Manila', dateStyle: 'long', timeStyle: 'short' });
+  const money = n => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(n);
+  // Environmental fee charged per passenger: tourists ₱50, locals ₱5.
+  const ENV_FEE = { Tourist: 50, Local: 5 };
 
   function fill() {
     $('regNo').textContent = T.regNo; $('name').textContent = T.passengers[0]?.name || '';
@@ -26,9 +29,22 @@
     $('sched').textContent = schedule(); $('regAt').textContent = regAt();
     $('pc').textContent = T.passengers.length; $('valid').hidden = T.status !== 'validated';
     $('plist').innerHTML = '';
-    T.passengers.forEach(p => { const li = document.createElement('li'); li.innerHTML = '<span></span><i data-i18n=""></i>'; li.firstChild.textContent = p.name;
-      const k = { Regular: 'regular', Student: 'student', 'Senior Citizen': 'senior', PWD: 'pwd', Child: 'child' }[p.category]; li.lastChild.dataset.i18n = 'cat.' + k; li.lastChild.textContent = FH.t('cat.' + k); $('plist').append(li); });
+    let fareTotal = 0, envTotal = 0, missingFare = false;
+    T.passengers.forEach(p => {
+      const k = { Regular: 'regular', Student: 'student', 'Senior Citizen': 'senior', PWD: 'pwd', Child: 'child' }[p.category];
+      const li = document.createElement('li'); li.innerHTML = '<span></span><i></i>';
+      const line = document.createElement('small'); line.textContent = `${FH.t('cat.' + k)} · ${p.classification || ''}`;
+      li.firstChild.textContent = p.name; li.firstChild.append(document.createElement('br'), line);
+      if (p.fare == null) { missingFare = true; li.lastChild.textContent = FH.t('tk.notSet'); } else { fareTotal += p.fare; li.lastChild.textContent = money(p.fare); }
+      envTotal += ENV_FEE[p.classification] || 0;
+      $('plist').append(li);
+    });
+    $('fareTotal').textContent = missingFare ? '—' : money(fareTotal);
+    $('envTotal').textContent = money(envTotal);
+    $('grandTotal').textContent = missingFare ? '—' : money(fareTotal + envTotal);
+    $('envNote').textContent = FH.t('tk.envNote');
   }
+
   function msg(key, retry, home) {
     card.hidden = true; state.hidden = false;
     state.innerHTML = `<p data-i18n="${key}">${FH.t(key)}</p>` + (retry ? `<button class="btn btn-g" id="retry" data-i18n="tk.retry">${FH.t('tk.retry')}</button>` : '') +

@@ -28,7 +28,16 @@
       <div class="tk-cut" aria-hidden="true"></div>
       <h2 class="tk-sum">** <span data-i18n="tk.summary"></span> **</h2>
       <p class="tk-count"><span data-i18n="tk.passengers"></span>: <b id="pc"></b></p>
-      <ol class="tk-list" id="plist"></ol>
+      <div class="tk-receipt">
+        <div class="tk-receipt-head" aria-hidden="true"><span data-i18n="tk.pax"></span><span data-i18n="tk.fare"></span></div>
+        <ol class="tk-list" id="plist"></ol>
+        <dl class="tk-totals">
+          <div><dt data-i18n="tk.fareTotal"></dt><dd id="fareTotal"></dd></div>
+          <div><dt data-i18n="tk.envTotal"></dt><dd id="envTotal"></dd></div>
+          <div class="grand"><dt data-i18n="tk.grandTotal"></dt><dd id="grandTotal"></dd></div>
+        </dl>
+        <p class="tk-env-note" id="envNote"></p>
+      </div>
     </article>
   </main>
 </div>
