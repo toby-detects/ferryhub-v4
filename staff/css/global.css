@@ -63,4 +63,21 @@ h1,h2,h3{margin:0;line-height:1.2;color:var(--navy)}
 .pax2-row{display:flex;gap:.6rem;margin:.35rem 0;font-size:.92rem;overflow-wrap:anywhere}.pax2-row .k{color:var(--muted);min-width:3.2rem}
 .pax2-row a{color:var(--action)}
 .pid-img{display:block;max-width:100%;max-height:200px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff}
+/* Scanner: fare receipt */
+.scan-receipt{margin:0 0 .8rem;border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem;background:#fff}
+.scan-receipt-head{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:2px solid var(--navy);font:700 .74rem Manrope,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.scan-receipt-list{list-style:none;margin:0;padding:0;counter-reset:p}
+.scan-receipt-list li{counter-increment:p;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:.55rem 0;border-top:1px solid var(--line)}
+.scan-receipt-list li:first-child{border-top:0}
+.scan-receipt-list li::before{content:counter(p) ".";width:1.5rem;flex:none;color:var(--muted);padding-top:.1rem}
+.scan-receipt-list li span{flex:1;font-weight:600;overflow-wrap:anywhere}
+.scan-receipt-list li span small{display:block;margin-top:.1rem;font-weight:500;font-size:.8rem;color:var(--muted)}
+.scan-receipt-list li i{font:600 .95rem Manrope,sans-serif;font-style:normal;white-space:nowrap}
+.scan-receipt-totals{margin:.2rem 0 0;padding:.5rem 0 0;border-top:2px solid var(--navy)}
+.scan-receipt-totals div{display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0}
+.scan-receipt-totals dt{color:var(--muted);font-size:.92rem}
+.scan-receipt-totals dd{margin:0;font-weight:600;white-space:nowrap}
+.scan-receipt-totals .grand{margin-top:.3rem;padding-top:.5rem;border-top:1px dashed var(--line)}
+.scan-receipt-totals .grand dt,.scan-receipt-totals .grand dd{font:800 1.02rem Manrope,sans-serif;color:var(--navy)}
+.scan-receipt-note{margin:.6rem 0 0;color:var(--muted);font-size:.8rem;text-align:center}
 .dlg.scan{width:min(94vw,600px)}

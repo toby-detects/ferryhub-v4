@@ -57,7 +57,7 @@ begin
     'missing_ids', coalesce((select jsonb_agg(position order by position) from passengers where registration_id = r.id and id_path is null), '[]'::jsonb));
 end $$;
 
--- ---- Ticket preview for staff: now also carries each passenger's ID file path (the API turns it into a short-lived link) ----
+-- ---- Ticket preview for staff: now also carries each passenger's ID file path (the API turns it into a short-lived link), classification and fare ----
 create or replace function public.staff_ticket(p_role text, p_port text, p_ref text) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 declare r registrations%rowtype; vname text;
@@ -70,7 +70,7 @@ begin
     'travelDate', r.travel_date, 'departTime', to_char(r.depart_time, 'HH24:MI'), 'registeredAt', r.registered_at,
     'validatedAt', r.validated_at, 'validatedBy', vname, 'isToday', r.travel_date = (now() at time zone 'Asia/Manila')::date,
     'passengerCount', r.passenger_count,
-    'passengers', (select jsonb_agg(jsonb_build_object('position', position, 'name', full_name, 'age', age, 'category', category, 'email', email, 'idPath', id_path) order by position)
+    'passengers', (select jsonb_agg(jsonb_build_object('position', position, 'name', full_name, 'age', age, 'category', category, 'classification', classification, 'fare', fare, 'email', email, 'idPath', id_path) order by position)
                    from passengers where registration_id = r.id));
 end $$;
 

@@ -51,6 +51,23 @@ const Scanner = (() => {
   const emailHtml = p => p.email ? `<a href="mailto:${UI.esc(p.email)}">${UI.esc(p.email)}</a>` : `<i>${p.category === 'Child' ? 'Not required for children' : 'No email on file'}</i>`;
   const paxHtml = p => `<li class="pax2"><div class="pax2-head"><b>${p.position}. ${UI.esc(p.name)}</b><span>${UI.esc(p.category)}, ${p.age}</span></div>
       <div class="pax2-row"><span class="k">Email</span><span>${emailHtml(p)}</span></div><div class="pax2-id">${idHtml(p)}</div></li>`;
+  // Environmental fee charged per passenger: tourists ₱50, locals ₱5.
+  const ENV_FEE = { Tourist: 50, Local: 5 };
+  const peso = n => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(n);
+  const receiptHtml = passengers => {
+    let fareTotal = 0, envTotal = 0, missingFare = false;
+    const rows = passengers.map(p => {
+      if (p.fare == null) missingFare = true; else fareTotal += Number(p.fare);
+      envTotal += ENV_FEE[p.classification] || 0;
+      return `<li><span>${UI.esc(p.name)}<small>${UI.esc(p.category)} · ${UI.esc(p.classification || '')}</small></span><i>${p.fare == null ? 'Not set' : peso(Number(p.fare))}</i></li>`;
+    }).join('');
+    return `<div class="scan-receipt"><div class="scan-receipt-head"><span>Passenger</span><span>Fare</span></div>
+      <ul class="scan-receipt-list">${rows}</ul>
+      <dl class="scan-receipt-totals"><div><dt>Passenger Fare Total</dt><dd>${missingFare ? '—' : peso(fareTotal)}</dd></div>
+        <div><dt>Environmental Fee Total</dt><dd>${peso(envTotal)}</dd></div>
+        <div class="grand"><dt>Total Amount</dt><dd>${missingFare ? '—' : peso(fareTotal + envTotal)}</dd></div></dl>
+      <p class="scan-receipt-note">Environmental fee: ${peso(50)} per Tourist, ${peso(5)} per Local.</p></div>`;
+  };
   const row = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
   async function lookup(r) {
     if (busy) return; busy = true; setErr(''); $('[data-result]').hidden = true;
@@ -66,6 +83,7 @@ const Scanner = (() => {
     res.innerHTML = `<div class="scan-card ${warn ? 'bad' : 'ok'}"><div class="scan-head"><b>${UI.esc(t.regNo)}</b><span class="badge ${t.status === 'validated' ? 's-active' : 's-draft'}">${t.status}</span></div>
       <dl class="scan-info">${row('Route', `${PORT_NAMES[t.portDeparture]} → ${PORT_NAMES[t.portArrival]}`)}${row('Departure', `${Time.longDate(t.travelDate)}, ${Time.label(t.departTime)}`)}${row('Registered', Time.stamp(t.registeredAt))}${row('Passengers', t.passengerCount)}</dl>
       <ul class="scan-pax">${t.passengers.map(paxHtml).join('')}</ul>
+      ${receiptHtml(t.passengers)}
       ${warn ? `<p class="notice bad">${warn}</p>` : `<p class="hint">Confirming adds ${t.passengerCount} passenger${t.passengerCount > 1 ? 's' : ''} to the ${Time.label(t.departTime)} departure.</p>`}</div>
       <div class="dlg-actions scan-actions"><button class="btn btn-line" data-again>Scan another</button>${warn ? '' : '<button class="btn btn-primary" data-ok>Validate ticket</button>'}</div>`;
     res.querySelectorAll('img.pid-img').forEach(im => { im.onerror = () => { im.outerHTML = '<span class="badge s-disabled">ID could not be loaded</span>'; }; });
