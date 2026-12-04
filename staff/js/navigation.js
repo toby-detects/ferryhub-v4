@@ -26,7 +26,7 @@ const NAV = [
   { id: 'passengers', label: 'Passenger Records', href: 'passenger-records.html', icon: 'menu-passengers' },
   { id: 'announcements', label: 'Announcement', href: 'announcements.html', icon: 'menu-announcement' },
   { id: 'schedule', label: 'Manage Schedule', href: 'manage-schedule.html', icon: 'menu-schedule' },
-  { id: 'register', label: 'Register Passenger', icon: 'menu-register', locked: true }
+  { id: 'register', label: 'Register Passenger', href: 'register-passenger.html', icon: 'menu-register' }
 ];
 // Admin sidebar. Icons are SVG files in assets/icons.
 const ADMIN_NAV = [
