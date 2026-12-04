@@ -188,7 +188,6 @@ const handlers = {
   async 'admin.bookings'(req, a) { needAdmin(a); return { bookings: await rpc('admin_bookings', {}) }; },
   async 'admin.fares'(req, a) { needAdmin(a); return { fares: await rpc('admin_fares', {}) }; },
   async 'admin.fares.save'(req, a) { needAdmin(a); const b = req.body || {}; if (!b.fares || typeof b.fares !== 'object') throw bad('Invalid fares.'); await rpc('admin_save_fares', { p: b.fares }); return { ok: true }; },
-  async 'admin.fares.backfill'(req, a) { needAdmin(a); return { updated: await rpc('admin_backfill_fares', {}) }; },
 
   // ---- Accounts (admin only; the Admin screen lists Staff accounts) ----
   async 'accounts.list'(req, a) {

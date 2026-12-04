@@ -17,9 +17,6 @@
 .top{height:72px;background:var(--sky);color:#fff;display:flex;align-items:center;gap:1rem;padding:0 1.4rem;position:relative}
 .route{font-size:1rem;display:flex;gap:.7rem;align-items:center}.route i{width:1px;height:20px;background:#fff;opacity:.8}.route b{font-weight:600;letter-spacing:.02em}
 .top .sp{margin-left:auto}
-.bell{position:relative;background:none;border:0;cursor:pointer;width:42px;height:42px;display:grid;place-items:center;color:#fff}
-.bell svg{width:26px;height:26px;fill:#fff}
-.bell .dot{position:absolute;top:7px;right:9px;width:10px;height:10px;border-radius:50%;background:#ff3b30;border:2px solid var(--sky)}
 .acct{position:relative}
 .acct>button{display:flex;align-items:center;gap:.6rem;background:none;border:0;color:#fff;font:500 1rem "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;padding:.2rem .4rem;border-radius:10px}
 .acct>button img{height:38px;width:38px;border-radius:50%;background:#7fb0f5}

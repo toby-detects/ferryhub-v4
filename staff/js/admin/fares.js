@@ -15,10 +15,5 @@
     try { await Staff.api('admin.fares.save', { method: 'POST', body: { fares: Object.fromEntries(CATS.map(c => [c, f.elements[c].value.trim()])) } }); UI.toast('Fares saved. They apply to new registrations.', 'ok'); load(); }
     catch (err) { $('ferr').hidden = false; $('ferr').textContent = UI.err(err); } finally { btn.disabled = false; }
   };
-  $('backfill').onclick = async () => {
-    if (!await UI.confirm('Apply current fares?', 'Passengers registered before fares were set will get today’s fares. Passengers that already have a fare are not changed.', 'Apply fares')) return;
-    try { const r = await Staff.api('admin.fares.backfill', { method: 'POST', body: {} }); UI.toast(r.updated ? `${r.updated} passenger${r.updated === 1 ? '' : 's'} updated.` : 'Nothing to update.', 'ok'); }
-    catch (err) { UI.toast(UI.err(err), 'warn'); }
-  };
   load();
 })();
