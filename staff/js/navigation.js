@@ -57,7 +57,6 @@ const ADMIN_NAV = [
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
         <div class="route"><span>Mabini-Tingloy Route</span><i></i><b>MONTENEGRO SHIPPING LINES</b></div>
         <div class="sp"></div>
-        <button class="bell" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.4 2.4 0 0 0 2.4-2.4H9.6A2.4 2.4 0 0 0 12 22zm7-6.2V11a7 7 0 0 0-5.2-6.8V3.5a1.8 1.8 0 0 0-3.6 0v.7A7 7 0 0 0 5 11v4.8l-2 2V19h18v-1.2z"/></svg><span class="dot"></span></button>
         <div class="acct"><button id="acct" aria-haspopup="true" aria-expanded="false"><img src="../assets/icons/account.png" alt=""><span class="who"><b>${UI.esc(me.displayName || me.username)}</b><small>${UI.esc(where)}</small></span></button>
           <div class="menu" id="menu" hidden><p><b>${UI.esc(me.displayName || me.username)}</b><br>${isAdmin ? 'Admin account' : 'Staff account'}${isAdmin ? '' : '<br>' + UI.esc(where)}</p><button class="btn btn-line" id="logout2">Logout</button></div></div>
       </header>
