@@ -117,17 +117,11 @@ begin
   end loop;
 end $$;
 
--- Gives today's fares to earlier passengers that were registered before fares existed. Returns how many were updated.
-create or replace function public.admin_backfill_fares() returns int
-language plpgsql security definer set search_path = public as $$
-declare n int;
-begin
-  update passengers p set fare = f.amount from fares f where p.fare is null and f.category = p.category;
-  get diagnostics n = row_count; return n;
-end $$;
+-- Retired: applying current fares to earlier registrations.
+drop function if exists public.admin_backfill_fares();
 
 do $$ declare f text; begin
-  foreach f in array array['create_registration(jsonb)','staff_ticket(text,text,text)','admin_bookings()','admin_fares()','admin_save_fares(jsonb)','admin_backfill_fares()'] loop
+  foreach f in array array['create_registration(jsonb)','staff_ticket(text,text,text)','admin_bookings()','admin_fares()','admin_save_fares(jsonb)'] loop
     execute format('revoke execute on function public.%s from public, anon, authenticated', f);
     execute format('grant execute on function public.%s to service_role', f);
   end loop; end $$;

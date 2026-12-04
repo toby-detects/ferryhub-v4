@@ -80,7 +80,7 @@
     const msgs = [];
     if (!st.rows.length) msgs.push('No bookings have been registered yet, so the charts are empty. They fill in automatically as passengers register.');
     const unpriced = st.rows.filter(b => b.feeMissing).length;
-    if (unpriced) msgs.push(`${unpriced} booking${unpriced === 1 ? ' has' : 's have'} no fare recorded because fares were not set when ${unpriced === 1 ? 'it was' : 'they were'} registered, so ${unpriced === 1 ? 'its' : 'their'} revenue counts as zero. <a href="admin-fares.html">Set fares</a> and apply them to earlier registrations.`);
+    if (unpriced) msgs.push(`${unpriced} booking${unpriced === 1 ? ' has' : 's have'} no fare recorded because fares were not set when ${unpriced === 1 ? 'it was' : 'they were'} registered, so ${unpriced === 1 ? 'its' : 'their'} revenue counts as zero. <a href="admin-fares.html">Set fares</a> so new registrations record a fare.`);
     if (st.skipped) msgs.push(`${st.skipped} record${st.skipped === 1 ? ' was' : 's were'} skipped because of missing or invalid data or a repeated Booking ID.`);
     n.innerHTML = msgs.map(m => `<p class="dash-note">${m}</p>`).join('');
     $('rangeText').textContent = r ? (r.start === r.end ? Time.longDate(r.start) : `${Time.shortDate(r.start)} to ${Time.shortDate(r.end)} (Manila time)`) : 'Choose a valid date range.';

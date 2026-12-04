@@ -49,13 +49,13 @@ Optional variable: `STAFF_EMAIL_DOMAIN` (default `staff.ferryhub.app`). Staff lo
 - **Dashboard**: overall performance, booking trends, predictive analytics (needs 12 complete months of history) and revenue analytics, for both ports, in Manila time.
 - **Booking Records**: one row per booking (registration number). Shows passenger categories and fares, never names, emails, addresses or IDs.
 - **Account Management**: staff accounts only (create, update, disable, delete). Last login comes from Supabase.
-- **Fares**: one fare per category. A passenger's fare is saved when they register, so changing a fare later does not change past bookings. "Apply current fares to earlier registrations" prices passengers who registered before fares were set.
+- **Fares**: one fare per category. A passenger's fare is saved when they register, so changing a fare later does not change past bookings.
 
 ## How the dashboard numbers are built
 - A booking = one registration number. Status: registered online = **Confirmed**, validated by staff at the port = **Verified**, cancelled = **Cancelled**.
 - Total Bookings and Total Passengers count Confirmed + Verified (not Cancelled), by the date the passenger registered.
 - **Revenue counts Verified bookings only** (fares paid and verified at the ticketing station). To count Confirmed bookings as revenue too, edit `REVENUE_STATUSES` in `staff/js/admin/data-api.js`.
-- Bookings registered before fares were set count as zero revenue until you apply fares; the dashboard shows a notice with a link.
+- Bookings registered before fares were set count as zero revenue; the dashboard shows a notice with a link.
 
 ## Staff area
 - Staff see and change only their own port: Passenger Records, Announcement, Manage Schedule, **Register Passenger**, and **Validate Ticket**.
