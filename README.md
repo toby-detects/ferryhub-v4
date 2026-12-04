@@ -63,4 +63,4 @@ Optional variable: `STAFF_EMAIL_DOMAIN` (default `staff.ferryhub.app`). Staff lo
 - Registering does not take seats. Seats count only when a ticket is validated.
 - Default departure times (Manage Schedule > Default departure times) are what passengers can book. A time with upcoming registered passengers cannot be moved or switched off.
 - Announcements are shared by both ports. Active ones appear on the passenger site.
-- Reserved, not built: Trip Information Records, Register Passenger (shown as "Under Progress").
+- Reserved, not built: Register Passenger (shown as "Under Progress").
